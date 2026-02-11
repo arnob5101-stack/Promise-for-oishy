@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Promise Day Oishy ❤️</title>
+
+<style>
+body {
+    margin: 0;
+    padding: 0;
+    background: linear-gradient(to right, #ff758c, #ff7eb3);
+    font-family: 'Segoe UI', sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    text-align: center;
+    color: white;
+}
+
+.container {
+    padding: 20px;
+    max-width: 90%;
+}
+
+h1 {
+    font-size: 26px;
+    margin-bottom: 20px;
+}
+
+.line {
+    font-size: 18px;
+    margin: 15px 0;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: all 0.8s ease;
+}
+
+.line.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.tap {
+    margin-top: 25px;
+    font-size: 14px;
+    opacity: 0.8;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>Happy Promise Day, Oishy ❤️</h1>
+    <div id="message"></div>
+    <div class="tap">Tap anywhere to see the next promise ✨</div>
+</div>
+
+<script>
+const lines = [
+    "Today, I promise to always respect you.",
+    "I promise to stand beside you in every situation.",
+    "I promise to protect your smile at any cost.",
+    "I promise to listen to you, understand you, and support you.",
+    "I promise to never give up on us.",
+    "And most importantly...",
+    "I promise to love you more with every single day, Oishy. ❤️"
+];
+
+let index = 0;
+
+document.body.addEventListener("click", () => {
+    if(index < lines.length){
+        const p = document.createElement("div");
+        p.classList.add("line");
+        p.innerText = lines[index];
+        document.getElementById("message").appendChild(p);
+        
+        setTimeout(() => {
+            p.classList.add("show");
+        }, 100);
+
+        index++;
+    }
+});
+</script>
+
+</body>
+</html>
